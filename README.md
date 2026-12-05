@@ -64,9 +64,9 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-looot provides a unified API marketplace that gives agents a single key and prepaid balance to access over 2,350 endpoints from 76 data providers. It offers a platform API (OpenAPI 3.1 with 261 paths) including a public catalog, and an MCP for bearer‑authenticated access. The service integrates with major AI assistants like Claude, Cursor, Codex, and ChatGPT, enabling tasks such as LinkedIn profile lookup, email discovery, SEO ranking, and social media trend analysis. Pricing is usage‑based, and documentation is available at docs.looot.ai.
+looot is a unified data API marketplace from AY Automate that gives AI agents and developers one account, one key and one prepaid balance across a public catalog of data APIs from many third-party providers, covering work email and phone lookup, company and people enrichment, Google results, web pages, news and SEO data. Agents search the catalog, see the price, then run the call through a remote MCP server at api.looot.ai/mcp (OAuth or bearer token), a REST API described by OpenAPI, a CLI and agent skills; billing is pay per call from a prepaid balance with free starter credits.
 
-**Areas:** Marketplace · Artificial Intelligence · Data · Integration
+**Areas:** Marketplace · Artificial Intelligence · Data · Integration · Data API · AI agents · Email lookup · SEO tools · Automation
 
 ## looot on APIs.io
 
@@ -175,22 +175,48 @@ Everything profiled for looot is published on APIs.io rather than in this reposi
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
+#### MCP servers (1)
+
+Model Context Protocol servers that expose the API to agents.
+
+- [looot-mcp.yml](https://apis.io/servers/looot/looot-mcp-yml/)
+
 #### Agentic access (1)
 
 Which operations an agent can call, which act, and which need a human in the loop.
 
-- [Looot Agentic Access](https://apis.io/agentic-access/looot/looot-agentic-access/)
+- [looot Agentic Access](https://apis.io/agentic-access/looot/looot-agentic-access/)
 
-#### JSON Schema (6)
+#### JSON Schema (57)
 
 The data models the API reads and writes.
 
+- [ApplyProviderActivationChange](https://apis.io/schemas/looot/looot-apply-provider-activation-change/)
+- [AuditPage](https://apis.io/schemas/looot/looot-audit-page/)
 - [CatalogOverview](https://apis.io/schemas/looot/looot-catalog-overview/)
 - [CatalogOverviewTopic](https://apis.io/schemas/looot/looot-catalog-overview-topic/)
+- [ChangeOutputMappingPublication](https://apis.io/schemas/looot/looot-change-output-mapping-publication/)
 - [Connection](https://apis.io/schemas/looot/looot-connection/)
-- [InspectOutput](https://apis.io/schemas/looot/looot-inspect-output/)
-- [PublicCatalogItem](https://apis.io/schemas/looot/looot-public-catalog-item/)
-- [RunRequest](https://apis.io/schemas/looot/looot-run-request/)
+- [CreateActivationProposal](https://apis.io/schemas/looot/looot-create-activation-proposal/)
+- [CreateCompatibilityDraft](https://apis.io/schemas/looot/looot-create-compatibility-draft/)
+- [CreateNormalizedRoute](https://apis.io/schemas/looot/looot-create-normalized-route/)
+- [CreateOnboardingJob](https://apis.io/schemas/looot/looot-create-onboarding-job/)
+- [CreateOutputMapping](https://apis.io/schemas/looot/looot-create-output-mapping/)
+- [CreateProviderActivationBundle](https://apis.io/schemas/looot/looot-create-provider-activation-bundle/)
+- [CreateProviderActivationChangeRequest](https://apis.io/schemas/looot/looot-create-provider-activation-change-request/)
+- [CreateProviderPackageDraft](https://apis.io/schemas/looot/looot-create-provider-package-draft/)
+- [CreateProviderPackageRevision](https://apis.io/schemas/looot/looot-create-provider-package-revision/)
+- [CreateWorkflow](https://apis.io/schemas/looot/looot-create-workflow/)
+- [DecideCompatibilityGate](https://apis.io/schemas/looot/looot-decide-compatibility-gate/)
+- [DecideOnboardingJob](https://apis.io/schemas/looot/looot-decide-onboarding-job/)
+- [DecideProviderActivationChange](https://apis.io/schemas/looot/looot-decide-provider-activation-change/)
+- [DecideProviderActivationEvidence](https://apis.io/schemas/looot/looot-decide-provider-activation-evidence/)
+- [DecideProviderMapping](https://apis.io/schemas/looot/looot-decide-provider-mapping/)
+- [DecideQuarantineReview](https://apis.io/schemas/looot/looot-decide-quarantine-review/)
+- [DetectCandidateContradictions](https://apis.io/schemas/looot/looot-detect-candidate-contradictions/)
+- [ImportCandidates](https://apis.io/schemas/looot/looot-import-candidates/)
+- [ImportDirectEndpoints](https://apis.io/schemas/looot/looot-import-direct-endpoints/)
+- …and 32 more published on APIs.io
 
 #### JSON-LD (1)
 
@@ -198,25 +224,64 @@ Linked-data contexts for the provider's vocabulary.
 
 - [Looot Context](https://apis.io/jsonld/looot/looot-context/)
 
+#### Overlays (96)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [looot Activation Proposals Api Phrasing Overlay](https://apis.io/overlays/looot/looot-activation-proposals-api-phrasing-overlay/)
+- [looot Admin Api Phrasing Overlay](https://apis.io/overlays/looot/looot-admin-api-phrasing-overlay/)
+- [looot Artifacts Api Phrasing Overlay](https://apis.io/overlays/looot/looot-artifacts-api-phrasing-overlay/)
+- [looot Audit Records Api Phrasing Overlay](https://apis.io/overlays/looot/looot-audit-records-api-phrasing-overlay/)
+- [looot Balance Api Phrasing Overlay](https://apis.io/overlays/looot/looot-balance-api-phrasing-overlay/)
+- [looot Billing Api Phrasing Overlay](https://apis.io/overlays/looot/looot-billing-api-phrasing-overlay/)
+- [looot Budgets Api Phrasing Overlay](https://apis.io/overlays/looot/looot-budgets-api-phrasing-overlay/)
+- [looot Candidate Contradictions Api Phrasing Overlay](https://apis.io/overlays/looot/looot-candidate-contradictions-api-phrasing-overlay/)
+- [looot Candidate Metadata Bundles Api Phrasing Overlay](https://apis.io/overlays/looot/looot-candidate-metadata-bundles-api-phrasing-overlay/)
+- [looot Candidate Metadata Imports Api Phrasing Overlay](https://apis.io/overlays/looot/looot-candidate-metadata-imports-api-phrasing-overlay/)
+- [looot Candidate Review Batches Api Phrasing Overlay](https://apis.io/overlays/looot/looot-candidate-review-batches-api-phrasing-overlay/)
+- [looot Candidate Review Plans Api Phrasing Overlay](https://apis.io/overlays/looot/looot-candidate-review-plans-api-phrasing-overlay/)
+- [looot Candidate Source Diffs Api Phrasing Overlay](https://apis.io/overlays/looot/looot-candidate-source-diffs-api-phrasing-overlay/)
+- [looot Candidate Sources Api Phrasing Overlay](https://apis.io/overlays/looot/looot-candidate-sources-api-phrasing-overlay/)
+- [looot Candidates Api Phrasing Overlay](https://apis.io/overlays/looot/looot-candidates-api-phrasing-overlay/)
+- [looot Capability Requests Api Phrasing Overlay](https://apis.io/overlays/looot/looot-capability-requests-api-phrasing-overlay/)
+- [looot Capacity Api Phrasing Overlay](https://apis.io/overlays/looot/looot-capacity-api-phrasing-overlay/)
+- [looot Catalog Api Phrasing Overlay](https://apis.io/overlays/looot/looot-catalog-api-phrasing-overlay/)
+- [looot Cli Runs Api Phrasing Overlay](https://apis.io/overlays/looot/looot-cli-runs-api-phrasing-overlay/)
+- [looot Cli Tools Api Phrasing Overlay](https://apis.io/overlays/looot/looot-cli-tools-api-phrasing-overlay/)
+- [looot Compatibility Drafts Api Phrasing Overlay](https://apis.io/overlays/looot/looot-compatibility-drafts-api-phrasing-overlay/)
+- [looot Compatibility Gate Submissions Api Phrasing Overlay](https://apis.io/overlays/looot/looot-compatibility-gate-submissions-api-phrasing-overlay/)
+- [looot Connections Api Phrasing Overlay](https://apis.io/overlays/looot/looot-connections-api-phrasing-overlay/)
+- [looot Discover Api Phrasing Overlay](https://apis.io/overlays/looot/looot-discover-api-phrasing-overlay/)
+- [looot Email Api Phrasing Overlay](https://apis.io/overlays/looot/looot-email-api-phrasing-overlay/)
+- …and 71 more published on APIs.io
+
 #### Governance rules (1)
 
 Spectral rulesets for the provider's contracts.
 
 - [looot API Rules](https://apis.io/rules/looot/looot-rules/)
 
-#### Security (3)
+#### Security (4)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Looot Authentication](https://apis.io/security/looot/looot-authentication/)
-- [Looot Domain Security](https://apis.io/security/looot/looot-domain-security/)
-- [Looot Trust Center](https://apis.io/security/looot/looot-trust-center/)
+- [looot Authentication](https://apis.io/security/looot/looot-authentication/)
+- [looot Domain Security](https://apis.io/security/looot/looot-domain-security/)
+- [looot Trust Center](https://apis.io/security/looot/looot-trust-center/)
+- [looot Vulnerability Disclosure](https://apis.io/security/looot/looot-vulnerability-disclosure/)
 
-#### Plans and pricing (1)
+#### Plans and pricing (2)
 
 Published plans, tiers and prices.
 
-- [Looot Plans Pricing](https://apis.io/plans/looot/looot-plans-pricing/)
+- [looot Plans Pricing](https://apis.io/plans/looot/looot-plans-pricing/)
+- [looot Price Estimates](https://apis.io/plans/looot/looot-price-estimates/)
+
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [looot Finops](https://apis.io/finops/looot/looot-finops/)
 
 ## Where to find this API
 
@@ -235,6 +300,8 @@ Links to the company's own pages. This repository publishes no copy of their spe
 - [Compliance](https://looot.ai/security)
 - [Terms of service](https://looot.ai/terms)
 - [Privacy policy](https://looot.ai/privacy)
+- [GitHub](https://github.com/loootai)
+- [Status](https://status.looot.ai/)
 
 ## API Evangelist rating
 
